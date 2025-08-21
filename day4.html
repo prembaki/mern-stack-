@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Moving Mouse</title>
+</head>
+<body>
+    <button id="startbtn">Start</button>
+    <button id="stopbtn">Stop</button>
+    <script>
+        const startBtn = document.getElementById("startbtn");
+        const stopBtn = document.getElementById("stopbtn");
+         const btn = document.querySelector("button");
+        function random(max){
+           return Math.floor(Math.random() * max);
+        } 
+        function changeBackground(){
+            const r = random(255);
+            const g = random(255);
+            const b = random(255);
+            document.body.style.backgroundColor = "rgb("+r+","+g+","+b+")";
+        }
+        startBtn.addEventListener("click",()=>{
+            document.addEventListener("mousemove",changeBackground);
+        });
+        stopBtn.addEventListener("click",()=>{
+            document.removeEventListener("mousemove",changeBackground);
+        });
+    </script>
+</body>
+</html>
